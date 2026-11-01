@@ -25,7 +25,7 @@
 
 	let selected_page = $derived(data.params.page ?? 0);
 	let query = $derived(data.params.query ?? '');
-	let type = $derived(data.params.type ?? 'most_downloaded');
+	let type = $derived(data.params.type ?? 'awarded');
 	let epic = $derived(data.params.epic ?? false);
 	let star = $derived(data.params.star ?? false);
 	let no_star = $derived(data.params.no_stars ?? false);

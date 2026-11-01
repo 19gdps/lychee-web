@@ -11,7 +11,7 @@ import { resolve } from '$app/paths';
 
 export const load: PageServerLoad = async ({ fetch, url, cookies }) => {
 	const params: LevelSearchParams = {
-		type: (url.searchParams.get('type') ?? 'most_downloaded') as SearchLevelType | undefined,
+		type: (url.searchParams.get('type') ?? 'awarded') as SearchLevelType | undefined,
 		page: toIntSafe(url.searchParams.get('page')) ?? 0,
 		query: url.searchParams.get('query') ?? undefined,
 		no_points: onlyIfTrue(url.searchParams.get('no_points')) ?? false,
