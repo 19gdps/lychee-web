@@ -86,7 +86,7 @@
 		<input type="hidden" name="cf-turnstile-response" value="dummy" />
 	{/if}
 
-	<Button type="submit" disabled={!passwords_confirmed || !emails_confirmed || !password || !email}
-		>Register</Button
-	>
+	<Button type="submit" disabled={!passwords_confirmed || !emails_confirmed || !password || !email}>
+		Register
+	</Button>
 </form>

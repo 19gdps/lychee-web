@@ -5,3 +5,4 @@ export { default as a } from './A.svelte';
 export { default as ul } from './UL.svelte';
 export { default as li } from './LI.svelte';
 export { default as ol } from './OL.svelte';
+export * as directives from './directives';

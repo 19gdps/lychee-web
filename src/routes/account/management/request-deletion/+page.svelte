@@ -40,14 +40,14 @@
 	<p class="body">
 		Once deleted, your
 
-		<Link href={resolve('comments') + `?user=${data.current_user?.user?.id}`}
-			>{data.comments_count} comment{data.comments_count == 1 ? '' : 's'}</Link
-		>
+		<Link href={resolve('comments') + `?user=${data.current_user?.user?.id}`}>
+			{data.comments_count} comment{data.comments_count == 1 ? '' : 's'}
+		</Link>
 
 		and
-		<Link href={resolve('levels') + `?${search_params}`}
-			>{data.levels_count} level{data.levels_count == 1 ? '' : 's'}</Link
-		>
+		<Link href={resolve('levels') + `?${search_params}`}>
+			{data.levels_count} level{data.levels_count == 1 ? '' : 's'}
+		</Link>
 		will be moved to the Reupload account, and all other information will be removed.
 	</p>
 

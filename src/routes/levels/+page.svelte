@@ -277,9 +277,9 @@
 			<option value="last_updated">Last Updated</option>
 		</select>
 
-		<IconButton onclick={() => (filters_open = !filters_open)} class={{ active: filters_open }}
-			><Funnel /></IconButton
-		>
+		<IconButton onclick={() => (filters_open = !filters_open)} class={{ active: filters_open }}>
+			<Funnel />
+		</IconButton>
 	</div>
 {/if}
 

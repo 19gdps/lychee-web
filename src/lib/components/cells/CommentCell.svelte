@@ -64,8 +64,10 @@
 					<Link
 						href={resolve('/users/[id]', {
 							id: user.id.toString()
-						})}>{user.name}</Link
+						})}
 					>
+						{user.name}
+					</Link>
 
 					{#if user.permission_level && user.permission_level > 1}
 						<img src={AdminBadge} alt="admin" class="player-badge" />
@@ -79,8 +81,10 @@
 					<Link
 						href={resolve('/levels/[id]', {
 							id: comment.level_id.toString()
-						})}>{comment.level_id}</Link
+						})}
 					>
+						{comment.level_id}
+					</Link>
 				</div>
 			{/if}
 			<span title={formatTimestamp(comment.created)}>
@@ -114,8 +118,10 @@
 				<Link
 					href={resolve('/levels/[id]', {
 						id: comment.level_id.toString()
-					})}>{comment.level_id}</Link
+					})}
 				>
+					{comment.level_id}
+				</Link>
 			</div>
 
 			<span>&bull;</span>

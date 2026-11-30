@@ -79,8 +79,10 @@
 				By account id: <Link
 					href={resolve('/accounts/[id]', {
 						id: by_account.toString()
-					})}>{by_account}</Link
+					})}
 				>
+					{by_account}
+				</Link>
 			</div>
 
 			<IconButton
@@ -101,8 +103,10 @@
 				By user id: <Link
 					href={resolve('/users/[id]', {
 						id: by_user.toString()
-					})}>{by_user}</Link
+					})}
 				>
+					{by_user}
+				</Link>
 			</div>
 
 			<IconButton

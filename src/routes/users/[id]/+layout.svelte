@@ -24,17 +24,17 @@
 
 	{#if page.route.id != '/users/[id]/history'}
 		<div>
-			<Link href={resolve('/users/[id]/history', { id: data.user.id.toString() })}
-				>Stats History</Link
-			>
+			<Link href={resolve('/users/[id]/history', { id: data.user.id.toString() })}>
+				Stats History
+			</Link>
 		</div>
 	{/if}
 
 	{#if data.current_user && data.current_user.permission_level >= 1 && page.route.id != '/users/[id]/manage'}
 		<div>
-			<Link href={resolve('/users/[id]/manage', { id: data.user.id.toString() })}
-				>Moderate User</Link
-			>
+			<Link href={resolve('/users/[id]/manage', { id: data.user.id.toString() })}>
+				Moderate User
+			</Link>
 		</div>
 	{/if}
 </div>
@@ -56,8 +56,10 @@
 				<Link
 					href={resolve('/accounts/[id]/manage', {
 						id: data.user.account_id.toString()
-					})}>Administrate Account</Link
+					})}
 				>
+					Administrate Account
+				</Link>
 			</div>
 		{/if}
 
@@ -65,8 +67,10 @@
 			<div>
 				<Link
 					href={resolve('stats/actions') +
-						`?by_user=${data.user.id}&by_account=${data.user.account_id}`}>View Actions</Link
+						`?by_user=${data.user.id}&by_account=${data.user.account_id}`}
 				>
+					View Actions
+				</Link>
 			</div>
 		{:else if data.current_user.permission_level >= 1}
 			<div>

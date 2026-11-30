@@ -10,12 +10,16 @@
 		1.9 GDPS
 	</h1>
 
-	<i> Editor Guide </i>
+
+<i> Editor Guide </i>
+
 </div>
 
-[&#9664; Back to FAQs](/faq)
+[◀ Back to FAQs](/faq)
 
-### Contents
+### Contents <!-- no-toc -->
+
+::toc
 
 # Basics
 
@@ -23,20 +27,20 @@
 
 ## Key Features
 
-**Build:** In build mode you select and place different objects in the level.
+*Build:* In build mode you select and place different objects in the level.
 
-**Edit:** In edit mode you can select a piece and modify its attributes such as position and rotation.
+*Edit:* In edit mode you can select a piece and modify its attributes such as position and rotation.
 
-**Delete:** Tap on objects when in delete mode to remove them.
+*Delete:* Tap on objects when in delete mode to remove them.
 
-**Swipe:** Activating swipe mode changes the way commands work.
+*Swipe:* Activating swipe mode changes the way commands work.
 
 - _Place multiple objects by swiping while in build mode._
 - _Select large groups of objects while in edit mode._
 - _Delete multiple objects while in delete mode._
-- **Delete:** Tap on objects when in delete mode to remove them.
+- *Delete:* Tap on objects when in delete mode to remove them.
 
-**Copy behaviour:** If an object is placed while the same kind of objects is already selected, the new object will inherit the transformations of the selected object.
+*Copy behaviour:* If an object is placed while the same kind of objects is already selected, the new object will inherit the transformations of the selected object.
 
 Example: Place a spike and rotate it 90 degrees. While the spike is still selected place a new spike. The new spike will inherit the transformation and also be rotated 90 degrees.
 
@@ -52,32 +56,32 @@ This portion of the guide will focus on 1.9 GDPS-specific changes to the editor.
 
 <enhanced:img src="#lib/assets/faq/editor_pause.png" alt="screenshot of the editor pause screen" class="screenshot" />
 
-**Level Length** shows the length of the level in seconds, as well as the name that is displayed ingame for the length.
+*Level Length* shows the length of the level in seconds, as well as the name that is displayed ingame for the length.
 
-**Playtest Speed** controls the speed of gameplay while playtesting.
+*Playtest Speed* controls the speed of gameplay while playtesting.
 This value will also carry over into gameplay outside of the editor.
 
-**Show Info Label** will show information about the selected object, which contains detailed information about values like position and layering.
+*Show Info Label* will show information about the selected object, which contains detailed information about values like position and layering.
 
 <enhanced:img src="#lib/assets/faq/editor_info_label.png" alt="screenshot of the editor info label option" class="screenshot screenshot-small" />
 
-**Show Hitboxes** shows hitboxes for all objects with collision.
+*Show Hitboxes* shows hitboxes for all objects with collision.
 This can be toggled with the `F5` key.
 Some hitboxes are different between 1.9 and the latest versions of Geometry Dash, so please use this option to double check any assumptions.
 
 <enhanced:img src="#lib/assets/faq/editor_hitboxes.png" alt="screenshot of the editor with hitboxes enabled" class="screenshot screenshot-small" />
 
-**Follow Player** can now be toggled with the `F6` key.
+*Follow Player* can now be toggled with the `F6` key.
 
 ## Color Triggers
 
 <enhanced:img src="#lib/assets/faq/editor_color_edit.png" alt="screenshot of the edit object page of a color trigger" class="screenshot" />
 
-Color triggers now have the option for **RGB** and **hexadecimal** inputs.
+Color triggers now have the option for *RGB* and *hexadecimal* inputs.
 
-The precision of **FadeTime** was increased to two decimal places.
+The precision of *FadeTime* was increased to two decimal places.
 
-Color triggers can also be remapped with the **Remap** button, which shows a popup to change the target color of that trigger.
+Color triggers can also be remapped with the *Remap* button, which shows a popup to change the target color of that trigger.
 
 <enhanced:img src="#lib/assets/faq/editor_color_remap.png" alt="screenshot of the remap color page of a color trigger" class="screenshot screenshot-small" />
 

@@ -32,8 +32,10 @@ Currently managing account <b>{data.account.name}</b>.
 		<Link
 			href={resolve('/users/[id]', {
 				id: data.account.user.id.toString()
-			})}>View User</Link
+			})}
 		>
+			View User
+		</Link>
 	{/if}
 </p>
 
@@ -59,9 +61,9 @@ Currently managing account <b>{data.account.name}</b>.
 	{#if current_permissions >= 3}
 		{#if data.account.permission_level == 2}
 			<Button type="submit" name="level" value={0} buttonStyle="secondary">Demote to User</Button>
-			<Button type="submit" name="level" value={1} buttonStyle="secondary"
-				>Demote to Moderator</Button
-			>
+			<Button type="submit" name="level" value={1} buttonStyle="secondary">
+				Demote to Moderator
+			</Button>
 		{:else if data.account.permission_level < 2}
 			<Button type="submit" name="level" value={2}>Promote to Admin</Button>
 		{/if}
@@ -70,9 +72,9 @@ Currently managing account <b>{data.account.name}</b>.
 	{#if current_permissions >= 3}
 		{#if data.account.permission_level == 3}
 			<Button type="submit" name="level" value={0} buttonStyle="secondary">Demote to User</Button>
-			<Button type="submit" name="level" value={1} buttonStyle="secondary"
-				>Demote to Moderator</Button
-			>
+			<Button type="submit" name="level" value={1} buttonStyle="secondary">
+				Demote to Moderator
+			</Button>
 			<Button type="submit" name="level" value={2} buttonStyle="secondary">Demote to Admin</Button>
 		{:else}
 			<Button type="submit" name="level" value={3}>Promote to Owner</Button>
@@ -96,9 +98,9 @@ Currently managing account <b>{data.account.name}</b>.
 		<Button type="submit" name="reset" value={0}>Verify Account</Button>
 
 		{#if current_permissions >= 3 && show_danger}
-			<Button type="submit" name="reset" value={1} buttonStyle="emphasis"
-				>Force Unverify Account</Button
-			>
+			<Button type="submit" name="reset" value={1} buttonStyle="emphasis">
+				Force Unverify Account
+			</Button>
 
 			<p>
 				(Force unverifying an account will require that user to go through

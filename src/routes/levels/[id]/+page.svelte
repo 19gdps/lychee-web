@@ -112,8 +112,10 @@
 			<Link
 				href={resolve('/users/[id]', {
 					id: data.level.author.id.toString()
-				})}>{data.level.author.name}</Link
+				})}
 			>
+				{data.level.author.name}
+			</Link>
 		</div>
 
 		<div class="stats-container">

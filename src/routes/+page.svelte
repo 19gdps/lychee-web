@@ -140,9 +140,9 @@ Check out the 1.9 GDPS on other sites!
 	<span class="bullet">•</span>
 
 	<div>
-		<Link href="https://twitter.com/official19gdps" icon={Twitter} target="_blank"
-			>official19gdps</Link
-		>
+		<Link href="https://twitter.com/official19gdps" icon={Twitter} target="_blank">
+			official19gdps
+		</Link>
 	</div>
 
 	<span class="bullet">•</span>
@@ -198,8 +198,10 @@ Check out the 1.9 GDPS on other sites!
 
 		<span>
 			Enjoy the thousands of levels made by other creators, including levels given our exclusive <span
-				class="super-text">Super</span
-			> rating!
+				class="super-text"
+			>
+				Super
+			</span> rating!
 		</span>
 	</div>
 

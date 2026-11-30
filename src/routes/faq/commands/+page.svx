@@ -10,9 +10,11 @@
 
 <Title>Commands</Title>
 
-[&#9664; Back to FAQs](/faq)
+[◀ Back to FAQs](/faq)
 
-### Contents
+### Contents <!-- no-toc -->
+
+::toc
 
 # How to Use Commands
 
@@ -37,17 +39,17 @@ This failure is only visible to the user who attempted to use the command, and w
 
 # Commands List
 
-Parameters between angle brackets (`&lt;parameter&gt;`) are required, and parameters between square brackets (`[parameter]`) are optional.
+Parameters between angle brackets (<code>&lt;parameter&gt;</code>) are required, and parameters between square brackets (`[parameter]`) are optional.
 If the parameter has an ellipses (`parameter...`), this means it will read the rest of the comment, including spaces, as the value.
 
 ## Accessible to Everyone
 
-`!send &lt;difficulty&gt; &lt;stars&gt; &lt;rating&gt; [reason...]`  
+<code>!send &lt;difficulty&gt; &lt;stars&gt; &lt;rating&gt; [reason...]</code>\
 Sends a level, which will appear on the [Sent Levels](/levels/sent) page and the 1.9 GDPS Discord.
 
-Difficulty must be one of: "easy", "normal", "hard", "harder", "insane", "demon", "na", "auto".  
-Stars can be any number.  
-Rating is mapped to the following values: 0 for star rate, 1 for feature and 2 for super.  
+Difficulty must be one of: "easy", "normal", "hard", "harder", "insane", "demon", "na", "auto".\
+Stars can be any number.\
+Rating is mapped to the following values: 0 for star rate, 1 for feature and 2 for super.\
 The reason is displayed alongside the send, and can fill the rest of the comment (or be omitted entirely).
 
 Usage of the send command is subject to the send guidelines, which can be found ingame through the send button.
@@ -57,7 +59,7 @@ Abuse of the system will result in a permanent ban from sending levels.
 
 Moderators are also able to perform these commands on any level.
 
-`!delete [reason...]`  
+`!delete [reason...]`\
 Deletes a level.
 
 The reason field, if provided, will be shown in the deletion message.
@@ -65,36 +67,36 @@ The reason field, if provided, will be shown in the deletion message.
 Rated levels cannot be deleted.
 Level deletions can be reverted by an Administrator, in the event of an accidental deletion.
 
-`!rename &lt;new name...&gt;`  
+<code>!rename &lt;new name...&gt;</code>\
 Changes the name of a level.
 
-`!description &lt;new description...&gt;`  
+<code>!description &lt;new description...&gt;</code>\
 Changes the description of a level.
 
-`!song &lt;new song ID&gt;`  
+<code>!song &lt;new song ID&gt;</code>\
 Changes the song ID of a level.
 This change applies even if the level previously used a default song.
 
-`!pass &lt;new pass&gt;`  
+<code>!pass &lt;new pass&gt;</code>\
 Changes the password of a level. The new password can be a string of at most 6 numbers.
 
-`!freecopy`  
+`!freecopy`\
 Sets a level to have no password, allowing it to be copied freely.
 
-`!nocopy`  
+`!nocopy`\
 Removes the password for a level, blocking it from being copied.
 It is not recommended to rely on this for security, as copy hack exists.
 
-`!unlist`  
+`!unlist`\
 Hides a level from search, which means it can only be found by its direct ID.
 
 Rated levels cannot be unlisted.
 It is not recommended to rely on this for security, as levels can be easily scraped.
 
-`!public`  
+`!public`\
 Reverses the action of the unlist command, allowing for the level to be searched again.
 
-`!sharecp &lt;username...&gt;`  
+<code>!sharecp &lt;username...&gt;</code>\
 Shares the Creator Points of a level to the specified user.
 
 If a number is provided for username, it will instead share creator points to the specified user ID.
@@ -102,41 +104,41 @@ If a number is provided for username, it will instead share creator points to th
 It is encouraged to only share creator points when the user has built a significant portion of the level.
 A list of all shared Creator Points can be found in the [Shared Points](/levels/shared-points) page.
 
-`!noshare`  
+`!noshare`\
 Removes all shared Creator Points.
 
 ## Accessible to Moderators
 
-`!setacc &lt;username...&gt;`  
+<code>!setacc &lt;username...&gt;</code>\
 Moves the level to the specified account.
 
 If a number is provided for username, it will instead move the level to the specified user ID.
 
-`!reupload`  
+`!reupload`\
 Marks a level as reuploaded, which hides it from the Non-Reupload search filter.
 
-`!unreupload`  
+`!unreupload`\
 Removes a level's reupload tag.
 
-`!rate &lt;difficulty&gt; &lt;stars&gt; &lt;rating&gt; [reason...]`  
+<code>!rate &lt;difficulty&gt; &lt;stars&gt; &lt;rating&gt; [reason...]</code>\
 Rates a level. Parameters are identical to the send command.
 
-`!feature`  
+`!feature`\
 Promotes a level to feature.
 
-`!epic`  
+`!epic`\
 Promotes a level to super.
 
-`!unfeature`  
+`!unfeature`\
 Demotes a level from feature to rate. Displays an "unfeatured" message in the rates channel.
 
-`!unepic`  
+`!unepic`\
 Demotes a level from super to feature. Displays an "unsuper'd" message in the rates channel.
 
-`!nocp`  
+`!nocp`\
 Revokes Creator Points for the level.
 
-`!givecp`  
+`!givecp`\
 Reinstates Creator Points for the level.
 
 <style>

@@ -25,8 +25,10 @@
 			Success! Level reupload to: <Link
 				href={resolve('/levels/[id]', {
 					id: form.reuploaded_id.toString()
-				})}>{form.reuploaded_id}</Link
+				})}
 			>
+				{form.reuploaded_id}
+			</Link>
 		</p>
 	{/if}
 

@@ -91,8 +91,10 @@
 			<Link
 				href={resolve('/users/[id]', {
 					id: level.author.id.toString()
-				})}>{level.author.name}</Link
+				})}
 			>
+				{level.author.name}
+			</Link>
 		</div>
 
 		<div

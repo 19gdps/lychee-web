@@ -277,8 +277,10 @@
 					data.comments.items.forEach((c) => {
 						checked_boxes.add(c.id);
 					});
-				}}>Select All</Button
+				}}
 			>
+				Select All
+			</Button>
 		{/if}
 
 		{#if checked_boxes.size > 0}

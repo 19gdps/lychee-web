@@ -81,9 +81,9 @@
 
 		<IconButton type="submit"><Search /></IconButton>
 
-		<IconButton onclick={() => (filters_open = !filters_open)} class={{ active: filters_open }}
-			><Funnel /></IconButton
-		>
+		<IconButton onclick={() => (filters_open = !filters_open)} class={{ active: filters_open }}>
+			<Funnel />
+		</IconButton>
 	</div>
 </form>
 

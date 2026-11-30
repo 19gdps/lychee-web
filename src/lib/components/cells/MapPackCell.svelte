@@ -78,8 +78,10 @@
 					<Link
 						href={resolve('/levels/packs/[id]/edit', {
 							id: pack.id.toString()
-						})}>Edit</Link
+						})}
 					>
+						Edit
+					</Link>
 				</span>
 			{/if}
 		</div>

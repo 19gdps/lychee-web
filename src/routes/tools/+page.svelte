@@ -67,9 +67,9 @@
 		<Link href={resolve('levels')} icon={Search}>Search Levels</Link>
 		<Link href={resolve('levels/packs')} icon={Folders}>Map Packs</Link>
 
-		<Link href={resolve('levels/reupload')} icon={data.current_user ? undefined : Lock}
-			>Level Reupload</Link
-		>
+		<Link href={resolve('levels/reupload')} icon={data.current_user ? undefined : Lock}>
+			Level Reupload
+		</Link>
 
 		{#if data.current_user && data.current_user.permission_level >= 1}
 			<Link href={resolve('levels/packs/create')}>Create Map Pack</Link>
@@ -83,9 +83,9 @@
 		<h2><Music />Songs</h2>
 		<Link href={resolve('songs')} icon={ListMusic}>Song List</Link>
 
-		<Link href={resolve('songs/reupload')} icon={data.current_user ? undefined : Lock}
-			>Song Reupload</Link
-		>
+		<Link href={resolve('songs/reupload')} icon={data.current_user ? undefined : Lock}>
+			Song Reupload
+		</Link>
 	</div>
 
 	<div class="links-container">

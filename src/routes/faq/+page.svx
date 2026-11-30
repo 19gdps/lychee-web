@@ -13,7 +13,7 @@
 This FAQ is still a work-in-progress.
 If you cannot find an answer to your question, please ask in the [1.9 GDPS Discord server](https://discord.gg/eCGFrCG).
 
-## Additional Guides
+## Additional Guides <!-- no-toc -->
 
 - [Ingame Rules](/faq/rules)
 - [Rate Guidelines](/faq/rate-guidelines)
@@ -21,7 +21,9 @@ If you cannot find an answer to your question, please ask in the [1.9 GDPS Disco
 - [Commands Help](/faq/commands)
 - [Developer Guidelines (External API Use)](/faq/developer)
 
-# Contents
+# Contents <!-- no-toc -->
+
+::toc
 
 # Setup
 
@@ -32,7 +34,7 @@ The server link to use is `https://19gdps.com/gdapi/`.
 
 To log into a 1.9 GDPS account from 2.2, a 2.2 token must be created.
 This can be done through the [account management](/account/management/legacy-token) page.
-The legacy token must be used in place of your password while logging in. 
+The legacy token must be used in place of your password while logging in.
 
 Please be aware that levels made in the 2.2 client cannot be uploaded to the 1.9 servers through a GDPS switcher.
 2.2 players also have limited visibility on the ingame leaderboards.
@@ -42,9 +44,9 @@ Some 2.2 features, such as the friends list and lists, may not function as inten
 
 You will have to use Wine.
 For easy setup, a Wine wrapper like [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) (Free) or [CrossOver](https://www.codeweavers.com) (Paid) is recommended.
-The "ZIP archive for Windows" download is typically easier to set up than the installer. Use `DontRenameMeThxDash.exe` as the main executable. 
+The "ZIP archive for Windows" download is typically easier to set up than the installer. Use `DontRenameMeThxDash.exe` as the main executable.
 
-Due to the high minimum Wine version requirement (10.14), **Whisky is not recommended** for using the 1.9 GDPS.
+Due to the high minimum Wine version requirement (10.14), *Whisky is not recommended* for using the 1.9 GDPS.
 
 ## How do I run the 1.9 GDPS on Linux?
 
@@ -68,7 +70,7 @@ The following Visual Studio redistributables are required for the 1.9 GDPS:
 - 2013 Redists: <https://www.microsoft.com/en-us/download/details.aspx?id=40784>
 - 2010 Redists: <https://www.microsoft.com/en-us/download/details.aspx?id=26999>
 
-These must all be the **x86 redistributables**.
+These must all be the *x86 redistributables*.
 
 ## Why does my antivirus flag the game as malware?
 
@@ -132,7 +134,7 @@ If you do not currently have any mods installed, you can access the mods list th
 This is available through the "Mods" button in the options menu.
 
 The plus button on the bottom left of the mods list will allow you to import a .geode file.
-**Mods must be compatible with 1.9**.
+*Mods must be compatible with 1.9*.
 Once you have at least one mod installed, the Geode button will show on the main menu, allowing you access to the mods list.
 
 For manual installation, go to the 1.9 GDPS install directory, and access its `geode` folder.
@@ -164,8 +166,8 @@ To upload levels and post comments, you must create a 1.9 GDPS account.
 
 If you recently registered your account, you likely need to activate your account.
 Please check your email for more information.
-If you do not see this email, you may need to use the [Resend Activation Email](/account/resend-activation) tool. 
-Make sure that emails from <support@19gdps.com> are allowed through your spam filter.
+If you do not see this email, you may need to use the [Resend Activation Email](/account/resend-activation) tool.
+Make sure that emails from [support@19gdps.com](mailto:support@19gdps.com) are allowed through your spam filter.
 
 For older accounts, this issue is likely present due to the username and/or the password containing special symbols.
 The username and password should only contain letters within the English alphabet (26 letters) and numbers.
@@ -176,7 +178,7 @@ In this case, it is recommended that you change your username or password, depen
 
 The [password reset tool](/account/forgot-password) is the quickest way to reset your password.
 This requires you to have a valid email address on your account.
-Make sure that emails from <support@19gdps.com> are allowed through your spam filter.
+Make sure that emails from [support@19gdps.com](mailto:support@19gdps.com) are allowed through your spam filter.
 
 If you cannot receive the reset email, please contact a staff member for further support.
 
@@ -186,20 +188,20 @@ The tool to do this can be found on the [account management page](/account/manag
 
 After changing your username, please use the ingame "Refresh Login" option to finalize the update.
 
-Afterwards, you should see the username change on your levels and on the [Search Users](/users) tool. 
+Afterwards, you should see the username change on your levels and on the [Search Users](/users) tool.
 
 ## How do I delete my account?
 
 The tool to request this can be found on the [account management page](/account/management).
 
 Upon requesting deletion, an email will be sent, which contains a link that must be used to confirm the deletion process.
-After successful confirmation, your account will be locked and scheduled for deletion **in two weeks**.
+After successful confirmation, your account will be locked and scheduled for deletion *in two weeks*.
 At this point, all of your levels and comments will be moved to the Reupload account, and all other data will be permanently deleted.
 
 Staff may not remove, modify, or restore data once it is on Reupload.
-As such, if there is any information that you wish to be removed, it should be deleted **prior** to account deletion.
+As such, if there is any information that you wish to be removed, it should be deleted *prior* to account deletion.
 
-Logging into your account at any point will **cancel** the deletion.
+Logging into your account at any point will *cancel* the deletion.
 
 If you do not have access to the email linked to your 1.9 GDPS account, contact a staff member for further support.
 
