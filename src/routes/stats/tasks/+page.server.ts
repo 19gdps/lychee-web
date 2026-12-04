@@ -1,6 +1,7 @@
 import { GDPSClient, ServerError } from '#lib/api/index.js';
-import { fail } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { resolve } from '$app/paths';
 
 export const actions = {
 	default: async ({ request, fetch, cookies, getClientAddress }) => {
@@ -32,6 +33,10 @@ export const actions = {
 
 export const load: PageServerLoad = async ({ fetch, cookies }) => {
 	const token = cookies.get('token');
+	if (!token) {
+		const url_params = new URLSearchParams({ redirect: resolve('stats/actions') });
+		redirect(303, resolve('account/login') + `?${url_params}`);
+	}
 
 	const client = new GDPSClient({ token, fetch });
 
