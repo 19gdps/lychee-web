@@ -32,6 +32,7 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to promote user: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -52,7 +53,8 @@ export const actions = {
 		try {
 			await client.accounts.verify(id, reset == '1');
 			return { success: true };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to verify user: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -73,6 +75,7 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to request other user deletion: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -102,6 +105,7 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to change other user name: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

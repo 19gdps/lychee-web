@@ -21,7 +21,8 @@ export const actions = {
 		try {
 			await client.comments.manage(comments, 'delete');
 			return { success: true };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to bulk delete comments: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -42,7 +43,8 @@ export const actions = {
 		try {
 			await client.comments.manage(comments, 'hide');
 			return { success: true };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to bulk hide comments: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

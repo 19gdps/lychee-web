@@ -74,7 +74,8 @@ export const actions = {
 				pack.bar_color == color_int ? undefined : color_int
 			);
 			return { success: true, name, levels, stars, coins, difficulty, color };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to edit map pack: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				name,

@@ -27,6 +27,7 @@ export const load: PageServerLoad = async ({ url, fetch, getClientAddress, cooki
 			}
 		}
 
+		console.error(`Failed to confirm account deletion: ${e}`);
 		error(400, 'An unknown server error has happened, please try again!');
 	}
 

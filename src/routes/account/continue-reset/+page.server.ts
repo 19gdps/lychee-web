@@ -43,6 +43,7 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to continue reset: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 

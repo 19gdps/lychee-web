@@ -50,6 +50,7 @@ export const actions = {
 				return fail(400, { error: 'Incorrect login!', userName });
 			}
 
+			console.error(`Failed to log in: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has occurred, please try again later.',
 				userName

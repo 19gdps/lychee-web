@@ -46,6 +46,7 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to resend user activation: ${e}`);
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

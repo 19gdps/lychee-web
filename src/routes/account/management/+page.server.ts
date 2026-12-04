@@ -12,7 +12,8 @@ export const actions = {
 		try {
 			await client.self.createSession();
 			return { success: true, type: 'session' };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to create session: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'session'
@@ -25,7 +26,8 @@ export const actions = {
 
 		try {
 			await client.self.logout(true);
-		} catch {
+		} catch (e) {
+			console.error(`Failed to logout devices: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'logout_all'
@@ -52,7 +54,8 @@ export const actions = {
 		try {
 			await client.self.removeDevice(key);
 			return { success: true, type: 'logout_device' };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to logout single device: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'logout_device'

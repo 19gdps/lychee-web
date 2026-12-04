@@ -60,6 +60,7 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to reupload level: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				level,

@@ -32,7 +32,8 @@ export const actions = {
 				song.download == download ? undefined : download
 			);
 			return { success: true, name, artist, download };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to edit song: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				name,

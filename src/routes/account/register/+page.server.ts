@@ -67,6 +67,8 @@ export const actions = {
 				}
 			}
 
+			console.error(`Failed to register user: ${e}`);
+
 			return fail(400, {
 				success: false,
 				error: 'An unknown server error has occurred, please try again!',

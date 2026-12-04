@@ -64,7 +64,8 @@ export const actions = {
 				color_int
 			);
 			return { success: true, name, levels, stars, coins, difficulty, color };
-		} catch {
+		} catch (e) {
+			console.error(`Failed to create map pack: ${e}`);
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				name,
