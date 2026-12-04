@@ -11,7 +11,7 @@ import { toIntSafe, toBooleanSafe, undefIfEmpty } from '#lib';
 import { redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
 
-export const load: PageServerLoad = async ({ fetch, url, cookies }) => {
+export const load: PageServerLoad = async ({ fetch, url, cookies, getClientAddress }) => {
 	const params: AdvancedSearchLevelData = {
 		by_users: undefIfEmpty(
 			url.searchParams.getAll('by_user').flatMap((u) => {
@@ -81,7 +81,7 @@ export const load: PageServerLoad = async ({ fetch, url, cookies }) => {
 	};
 
 	const token = cookies.get('token');
-	const client = new GDPSClient({ token, fetch });
+	const client = new GDPSClient({ token, fetch, ip: getClientAddress() });
 
 	let levels;
 	try {

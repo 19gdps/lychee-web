@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 interface ServerInfo {
@@ -7,7 +6,7 @@ interface ServerInfo {
 }
 
 export const GET: RequestHandler = async () => {
-	return json({
+	return Response.json({
 		version: 1,
 		motd: 'This is the <cr>incorrect URL</c>, please add <cc>/gdapi</c> to access the 1.9 GDPS.'
 	} satisfies ServerInfo);

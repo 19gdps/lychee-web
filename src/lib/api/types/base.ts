@@ -1,4 +1,5 @@
 import { GDPS_BASE_URL } from '$app/env/private';
+import { error } from '@sveltejs/kit';
 export { GDPS_BASE_URL };
 
 type ServerResultError = {
@@ -69,6 +70,11 @@ export class ServerError<T extends ServerResultError = ServerGenericResultError>
 
 export function validate<T = unknown>(res: ServerResult<T>) {
 	if (!res.success) {
+		// hardcoding the error here could mess things up, but whatever
+		if (res.error.type == 'ratelimited') {
+			error(429, 'You have been ratelimited. Slow down!');
+		}
+
 		throw new ServerError(res.error.type, res.error);
 	}
 

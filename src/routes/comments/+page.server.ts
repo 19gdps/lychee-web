@@ -48,7 +48,7 @@ export const actions = {
 	}
 } satisfies Actions;
 
-export const load: PageServerLoad = async ({ fetch, cookies, url }) => {
+export const load: PageServerLoad = async ({ fetch, cookies, url, getClientAddress }) => {
 	const params: CommentsSearchParams = {
 		page: toIntSafe(url.searchParams.get('page')) ?? 0,
 		count: toIntSafe(url.searchParams.get('count')) ?? 50,
@@ -84,7 +84,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, url }) => {
 	};
 
 	const token = cookies.get('token');
-	const client = new GDPSClient({ token, fetch });
+	const client = new GDPSClient({ token, fetch, ip: getClientAddress() });
 
 	const comments = await client.comments.search(params);
 

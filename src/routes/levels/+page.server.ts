@@ -9,7 +9,7 @@ import { toIntSafe, onlyIfTrue, undefIfEmpty } from '#lib';
 import { redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
 
-export const load: PageServerLoad = async ({ fetch, url, cookies }) => {
+export const load: PageServerLoad = async ({ fetch, url, cookies, getClientAddress }) => {
 	const params: LevelSearchParams = {
 		type: (url.searchParams.get('type') ?? 'awarded') as SearchLevelType | undefined,
 		page: toIntSafe(url.searchParams.get('page')) ?? 0,
@@ -42,7 +42,7 @@ export const load: PageServerLoad = async ({ fetch, url, cookies }) => {
 	};
 
 	const token = cookies.get('token');
-	const client = new GDPSClient({ token, fetch });
+	const client = new GDPSClient({ token, fetch, ip: getClientAddress() });
 
 	let levels;
 	try {

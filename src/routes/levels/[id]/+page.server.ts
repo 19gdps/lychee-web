@@ -9,7 +9,7 @@ import type { PageServerLoad } from './$types';
 import { toIntSafe } from '#lib';
 import { resolve } from '$app/paths';
 
-export const load: PageServerLoad = async ({ fetch, params, cookies, url }) => {
+export const load: PageServerLoad = async ({ fetch, params, cookies, url, getClientAddress }) => {
 	const comments_page = toIntSafe(url.searchParams.get('comments_page')) ?? 0;
 	const comments_sort = (url.searchParams.get('comments_sort') ??
 		'timestamp') as CommentsSearchSort;
@@ -21,7 +21,7 @@ export const load: PageServerLoad = async ({ fetch, params, cookies, url }) => {
 		return redirect(303, resolve('levels') + '?query=' + params.id);
 	}
 
-	const client = new GDPSClient({ token, fetch });
+	const client = new GDPSClient({ token, fetch, ip: getClientAddress() });
 
 	let level;
 	try {
