@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { GDPSClient, ServerError } from '#lib/api/index.js';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	default: async ({ request, fetch, getClientAddress }) => {
@@ -39,7 +40,7 @@ export const actions = {
 				}
 			}
 
-			console.error(`Failed to send reset email: ${e}`);
+			logger.error({ err: e }, 'Failed to send reset email');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

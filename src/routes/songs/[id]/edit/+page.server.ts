@@ -2,6 +2,7 @@ import { GDPSClient } from '#lib/api/index.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	default: async ({ request, fetch, cookies, getClientAddress, params }) => {
@@ -33,7 +34,7 @@ export const actions = {
 			);
 			return { success: true, name, artist, download };
 		} catch (e) {
-			console.error(`Failed to edit song: ${e}`);
+			logger.error({ err: e }, 'Failed to edit song');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				name,

@@ -2,6 +2,7 @@ import { GDPSClient, ServerError } from '#lib/api/index.js';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	default: async ({ request, fetch, cookies, getClientAddress }) => {
@@ -26,7 +27,7 @@ export const actions = {
 				}
 			}
 
-			console.error(`Failed to run task: ${e}`);
+			logger.error({ err: e }, 'Failed to run task');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

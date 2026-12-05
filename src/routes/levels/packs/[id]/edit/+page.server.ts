@@ -3,6 +3,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
 import { toIntSafe } from '#lib';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	default: async ({ request, fetch, cookies, getClientAddress, params }) => {
@@ -75,7 +76,7 @@ export const actions = {
 			);
 			return { success: true, name, levels, stars, coins, difficulty, color };
 		} catch (e) {
-			console.error(`Failed to edit map pack: ${e}`);
+			logger.error({ err: e }, 'Failed to edit map pack');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				name,

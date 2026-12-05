@@ -2,6 +2,7 @@ import { GDPSClient, type BanType } from '#lib/api/index.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	add_ban: async ({ request, fetch, cookies, params, getClientAddress }) => {
@@ -23,7 +24,7 @@ export const actions = {
 			await client.users.createBan(id, type as BanType, reason);
 			return { success: true, type: 'add_ban' };
 		} catch (e) {
-			console.error(`Failed to ban user: ${e}`);
+			logger.error({ err: e }, 'Failed to ban user');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'add_ban'
@@ -48,7 +49,7 @@ export const actions = {
 			await client.users.removeBan(id, key as BanType);
 			return { success: true, type: 'remove_ban' };
 		} catch (e) {
-			console.error(`Failed to unban user: ${e}`);
+			logger.error({ err: e }, 'Failed to unban user');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'remove_ban'

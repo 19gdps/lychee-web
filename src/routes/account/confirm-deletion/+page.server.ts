@@ -2,6 +2,7 @@ import { resolve } from '$app/paths';
 import { GDPSClient, ServerError } from '#lib/api/index.js';
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
+import { logger } from '#lib/server/logger.js';
 
 export const load: PageServerLoad = async ({ url, fetch, getClientAddress, cookies }) => {
 	const key = url.searchParams.get('k');
@@ -27,7 +28,7 @@ export const load: PageServerLoad = async ({ url, fetch, getClientAddress, cooki
 			}
 		}
 
-		console.error(`Failed to confirm account deletion: ${e}`);
+		logger.error({ err: e }, 'Failed to confirm account deletion');
 		error(400, 'An unknown server error has happened, please try again!');
 	}
 

@@ -3,6 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { GDPSClient, ServerError } from '#lib/api/index.js';
 import { redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	default: async ({ request, fetch, getClientAddress }) => {
@@ -31,7 +32,7 @@ export const actions = {
 				}
 			}
 
-			console.error(`Failed to verify account: ${e}`);
+			logger.error({ err: e }, 'Failed to verify account');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 

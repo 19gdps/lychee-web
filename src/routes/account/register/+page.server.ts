@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { GDPSClient, ServerError, type ServerInvalidRegistrationError } from '#lib/api/index.js';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	default: async ({ request, fetch, getClientAddress }) => {
@@ -64,10 +65,17 @@ export const actions = {
 						userName,
 						email
 					});
+				} else if (e.type == 'invalid_request') {
+					return fail(400, {
+						success: false,
+						error: 'Invalid data, make sure you entered everything correctly!',
+						userName,
+						email
+					});
 				}
 			}
 
-			console.error(`Failed to register user: ${e}`);
+			logger.error({ err: e }, 'Failed to register user');
 
 			return fail(400, {
 				success: false,

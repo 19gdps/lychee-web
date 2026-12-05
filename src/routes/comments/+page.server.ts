@@ -2,6 +2,7 @@ import { onlyIfTrue, toIntSafe, undefIfEmpty } from '#lib';
 import { GDPSClient, type CommentsSearchParams, type CommentsSearchSort } from '#lib/api/index.js';
 import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	bulk_delete: async ({ request, fetch, cookies, getClientAddress }) => {
@@ -22,7 +23,7 @@ export const actions = {
 			await client.comments.manage(comments, 'delete');
 			return { success: true };
 		} catch (e) {
-			console.error(`Failed to bulk delete comments: ${e}`);
+			logger.error({ err: e }, 'Failed to bulk delete comments');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -44,7 +45,7 @@ export const actions = {
 			await client.comments.manage(comments, 'hide');
 			return { success: true };
 		} catch (e) {
-			console.error(`Failed to bulk hide comments: ${e}`);
+			logger.error({ err: e }, 'Failed to bulk hide comments');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

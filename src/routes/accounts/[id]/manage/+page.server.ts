@@ -2,6 +2,7 @@ import { GDPSClient, ServerError } from '#lib/api/index.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	role: async ({ request, fetch, cookies, params, getClientAddress }) => {
@@ -32,7 +33,7 @@ export const actions = {
 				}
 			}
 
-			console.error(`Failed to promote user: ${e}`);
+			logger.error({ err: e }, 'Failed to promote user');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -54,7 +55,7 @@ export const actions = {
 			await client.accounts.verify(id, reset == '1');
 			return { success: true };
 		} catch (e) {
-			console.error(`Failed to verify user: ${e}`);
+			logger.error({ err: e }, 'Failed to verify user');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -75,7 +76,7 @@ export const actions = {
 				}
 			}
 
-			console.error(`Failed to request other user deletion: ${e}`);
+			logger.error({ err: e }, 'Failed to request other user deletion');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	},
@@ -105,7 +106,7 @@ export const actions = {
 				}
 			}
 
-			console.error(`Failed to change other user name: ${e}`);
+			logger.error({ err: e }, 'Failed to change other user name');
 			return fail(400, { error: 'An unknown server error has happened, please try again!' });
 		}
 	}

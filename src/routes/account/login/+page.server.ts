@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { GDPSClient, ServerError } from '#lib/api/index.js';
+import { logger } from '#lib/server/logger.js';
 
 function getRedirectUrl(url: URL): string {
 	let redirectUrl = url.searchParams.get('redirect');
@@ -50,7 +51,7 @@ export const actions = {
 				return fail(400, { error: 'Incorrect login!', userName });
 			}
 
-			console.error(`Failed to log in: ${e}`);
+			logger.error({ err: e }, 'Failed to log in');
 			return fail(400, {
 				error: 'An unknown server error has occurred, please try again later.',
 				userName

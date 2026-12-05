@@ -2,6 +2,7 @@ import { GDPSClient } from '#lib/api/index.js';
 import { fail, redirect, type Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { logger } from '#lib/server/logger.js';
 
 export const actions = {
 	create_session: async ({ fetch, cookies, getClientAddress }) => {
@@ -13,7 +14,7 @@ export const actions = {
 			await client.self.createSession();
 			return { success: true, type: 'session' };
 		} catch (e) {
-			console.error(`Failed to create session: ${e}`);
+			logger.error({ err: e }, 'Failed to create session');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'session'
@@ -27,7 +28,7 @@ export const actions = {
 		try {
 			await client.self.logout(true);
 		} catch (e) {
-			console.error(`Failed to logout devices: ${e}`);
+			logger.error({ err: e }, 'Failed to logout devices');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'logout_all'
@@ -55,7 +56,7 @@ export const actions = {
 			await client.self.removeDevice(key);
 			return { success: true, type: 'logout_device' };
 		} catch (e) {
-			console.error(`Failed to logout single device: ${e}`);
+			logger.error({ err: e }, 'Failed to logout single device');
 			return fail(400, {
 				error: 'An unknown server error has happened, please try again!',
 				type: 'logout_device'
