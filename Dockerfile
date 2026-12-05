@@ -23,6 +23,6 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 
 CMD ["node", "build/index.js"]
 
-LABEL org.opencontainers.image.source=https://github.com/qimiko/lychee-tools
+LABEL org.opencontainers.image.source=https://github.com/19gdps/lychee-web
 LABEL org.opencontainers.image.description="1.9 GDPS Frontend"
 LABEL org.opencontainers.image.licenses=BSD-3-Clause
