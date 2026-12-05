@@ -1,12 +1,21 @@
-<script>
-	import { enhance } from '$app/forms';
+<script lang="ts">
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import { page } from '$app/state';
 	import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 	import Button from '#lib/components/core/Button.svelte';
 	import Title from '#lib/components/core/Title.svelte';
 	import { Turnstile } from 'svelte-turnstile';
+	import type { PageProps } from './$types';
 
-	let { form } = $props();
+	let resetTurnstile = $state<() => void>();
+	const resetCaptchaOnSubmit: SubmitFunction =
+		() =>
+		async ({ update }) => {
+			await update();
+			resetTurnstile?.();
+		};
+
+	let { form }: PageProps = $props();
 
 	const key = $derived(page.url.searchParams.get('k'));
 </script>
@@ -19,7 +28,7 @@
 
 <Title>Verify Account</Title>
 
-<form method="POST" use:enhance action={`?k=${key}`}>
+<form method="POST" use:enhance={resetCaptchaOnSubmit} action={`?k=${key}`}>
 	{#if form?.error}
 		<p>{form.error}</p>
 	{/if}
@@ -27,7 +36,11 @@
 	<input type="hidden" name="key" value={key} />
 
 	{#if PUBLIC_TURNSTILE_SITE_KEY}
-		<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} action="reset-finish" />
+		<Turnstile
+			siteKey={PUBLIC_TURNSTILE_SITE_KEY}
+			action="reset-finish"
+			bind:reset={resetTurnstile}
+		/>
 	{:else}
 		<input type="hidden" name="cf-turnstile-response" value="dummy" />
 	{/if}

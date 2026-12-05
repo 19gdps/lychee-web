@@ -1,12 +1,21 @@
-<script>
-	import { enhance } from '$app/forms';
+<script lang="ts">
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 	import Button from '#lib/components/core/Button.svelte';
 	import FormInput from '#lib/components/core/FormInput.svelte';
 	import Title from '#lib/components/core/Title.svelte';
 	import { Turnstile } from 'svelte-turnstile';
+	import type { PageProps } from './$types';
 
-	let { form } = $props();
+	let resetTurnstile = $state<() => void>();
+	const resetCaptchaOnSubmit: SubmitFunction =
+		() =>
+		async ({ update }) => {
+			await update();
+			resetTurnstile?.();
+		};
+
+	let { form }: PageProps = $props();
 
 	let confirm_password = $state('');
 	let password = $state('');
@@ -26,7 +35,7 @@
 
 <Title>Register Account</Title>
 
-<form method="POST" use:enhance>
+<form method="POST" use:enhance={resetCaptchaOnSubmit}>
 	{#if form?.error}
 		<p>{form.error}</p>
 	{:else if form?.success}
@@ -81,7 +90,7 @@
 	{/if}
 
 	{#if PUBLIC_TURNSTILE_SITE_KEY}
-		<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} action="register" />
+		<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} action="register" bind:reset={resetTurnstile} />
 	{:else}
 		<input type="hidden" name="cf-turnstile-response" value="dummy" />
 	{/if}
